@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya's Community Adventure - Living Together</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏘️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=34">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-icon">🏘️</div>
+            <h1 class="loading-title">Living Together</h1>
+            <p class="loading-subtitle">Riya's Community Adventure</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+            <p class="loading-text" id="loading-text">Loading village...</p>
+        </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="hidden">
+        <div class="welcome-container">
+            <div class="welcome-decoration top-left">🌳</div>
+            <div class="welcome-decoration top-right">🏠</div>
+            <div class="welcome-decoration bottom-left">🌸</div>
+            <div class="welcome-decoration bottom-right">🦋</div>
+            
+            <div class="welcome-content">
+                <div class="welcome-badge">Class 4 EVS - Chapter 1</div>
+                <h1 class="welcome-title">
+                    <span class="title-icon">🏘️</span>
+                    Living Together
+                </h1>
+                <p class="welcome-subtitle">Join Riya on an adventure to learn about community!</p>
+                
+                <div class="welcome-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">👷</span>
+                        <span class="feature-text">Meet Community Helpers</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🌳</span>
+                        <span class="feature-text">Celebrate Van Mahotsav</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🧹</span>
+                        <span class="feature-text">Keep Places Clean</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🤝</span>
+                        <span class="feature-text">Learn to Respect Others</span>
+                    </div>
+                </div>
+                
+                <div class="character-intro">
+                    <div class="character-avatar">👧</div>
+                    <div class="character-speech">
+                        <p>"Hello friends! I am <strong>Riya</strong>. I live in a beautiful town. Come explore my community with me!"</p>
+                    </div>
+                </div>
+                
+                <button id="start-btn" class="start-button">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">Start Story</span>
+                </button>
+                
+                <div class="audio-toggle">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="narration-toggle" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">🔊 Voice Narration</span>
+                    </label>
+                </div>
+                
+                <p class="welcome-hint">📖 The story will guide you automatically - just watch and learn!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container" class="hidden">
+        <!-- Three.js Canvas -->
+        <div id="canvas-container"></div>
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="chapter-progress">
+                    <div class="chapter-dot" data-chapter="1" title="Community">
+                        <span class="dot-icon">🏘️</span>
+                        <span class="dot-label">Community</span>
+                    </div>
+                    <div class="chapter-connector"></div>
+                    <div class="chapter-dot" data-chapter="2" title="Helpers">
+                        <span class="dot-icon">👷</span>
+                        <span class="dot-label">Helpers</span>
+                    </div>
+                    <div class="chapter-connector"></div>
+                    <div class="chapter-dot" data-chapter="3" title="Celebrations">
+                        <span class="dot-icon">🎉</span>
+                        <span class="dot-label">Celebrate</span>
+                    </div>
+                    <div class="chapter-connector"></div>
+                    <div class="chapter-dot" data-chapter="4" title="Van Mahotsav">
+                        <span class="dot-icon">🌳</span>
+                        <span class="dot-label">Trees</span>
+                    </div>
+                    <div class="chapter-connector"></div>
+                    <div class="chapter-dot" data-chapter="5" title="Cleanliness">
+                        <span class="dot-icon">🧹</span>
+                        <span class="dot-label">Clean</span>
+                    </div>
+                    <div class="chapter-connector"></div>
+                    <div class="chapter-dot" data-chapter="6" title="Respect">
+                        <span class="dot-icon">🤝</span>
+                        <span class="dot-label">Respect</span>
+                    </div>
+                </div>
+                
+                <div class="top-right-controls">
+                    <button id="narration-btn" class="icon-btn" title="Toggle Voice">🔊</button>
+                    <button id="help-btn" class="icon-btn" title="Help">❓</button>
+                    <button id="menu-btn" class="icon-btn" title="Menu">☰</button>
+                </div>
+            </div>
+            
+            <!-- Story Progress Bar -->
+            <div class="story-progress-bar" id="story-progress-bar">
+                <div class="story-progress-fill" id="story-progress-fill"></div>
+                <span class="story-progress-text" id="story-progress-text">1 / 40</span>
+            </div>
+            
+            <!-- Story Controls -->
+            <div class="story-controls" id="story-controls">
+                <button id="story-prev" class="story-control-btn" title="Previous">⏮️</button>
+                <button id="story-play-pause" class="story-control-btn" title="Play/Pause">⏸️</button>
+                <button id="story-next" class="story-control-btn" title="Next">⏭️</button>
+            </div>
+            
+            <!-- Floating Label (Chapter/Section Titles) -->
+            <div id="floating-label" class="floating-label hidden"></div>
+            
+            <!-- Helper Spotlight Card -->
+            <div id="helper-spotlight-card" class="helper-spotlight-card hidden">
+                <div class="spotlight-emoji" id="spotlight-helper-emoji">👩‍🏫</div>
+                <div class="spotlight-name" id="spotlight-helper-name">Helper Name</div>
+                <div class="spotlight-desc" id="spotlight-helper-desc">Description</div>
+                <div class="spotlight-tools" id="spotlight-helper-tools"></div>
+            </div>
+            
+            <!-- Learning Points Display -->
+            <div id="learning-points" class="learning-points hidden"></div>
+            
+            <!-- Festival Icons Display -->
+            <div id="festival-icons" class="festival-icons hidden"></div>
+            
+            <!-- Interactive Prompt -->
+            <div id="interactive-prompt" class="interactive-prompt hidden"></div>
+            
+            <!-- Subtitle Container (Bottom Narration Text) -->
+            <div id="subtitle-container" class="subtitle-container hidden">
+                <div class="subtitle-inner">
+                    <span class="subtitle-speaker">📖</span>
+                    <p class="subtitle-text" id="subtitle-text"></p>
+                    <span class="subtitle-hint">Click or press Space to continue →</span>
+                </div>
+            </div>
+            
+            <!-- Pause Overlay -->
+            <div id="pause-overlay" class="pause-overlay hidden">
+                <div class="pause-content">
+                    <div class="pause-icon">⏸️</div>
+                    <h2>Paused</h2>
+                    <p>Press Escape or click Play to continue</p>
+                    <button class="action-btn primary" onclick="StoryMode.resume()">▶️ Continue</button>
+                </div>
+            </div>
+            
+            <!-- Happiness Meter -->
+            <div class="happiness-meter">
+                <div class="meter-label">
+                    <span class="meter-icon">😊</span>
+                    <span class="meter-text">Community Happiness</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill" id="happiness-fill"></div>
+                </div>
+                <span class="meter-value" id="happiness-value">0%</span>
+            </div>
+        </div>
+        
+        <!-- Activity Panel -->
+        <div id="activity-panel" class="hidden">
+            <div class="activity-container">
+                <button class="panel-close" id="activity-close">×</button>
+                <h2 class="activity-title" id="activity-title">Activity</h2>
+                <div class="activity-content" id="activity-content"></div>
+            </div>
+        </div>
+        
+        <!-- Quiz Panel -->
+        <div id="quiz-panel" class="hidden">
+            <div class="quiz-container">
+                <button class="panel-close" id="quiz-close">×</button>
+                <div class="quiz-header">
+                    <span class="quiz-icon">📝</span>
+                    <h2 class="quiz-title">Test Your Knowledge!</h2>
+                    <div class="quiz-progress">
+                        Question <span id="quiz-current">1</span> of <span id="quiz-total">5</span>
+                    </div>
+                </div>
+                <div class="quiz-question" id="quiz-question"></div>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+                <div class="quiz-result" id="quiz-result"></div>
+            </div>
+        </div>
+        
+        <!-- Story Complete Screen -->
+        <div id="story-complete" class="story-complete hidden"></div>
+        
+        <!-- Achievement Popup -->
+        <div id="achievement-popup" class="hidden">
+            <div class="achievement-content">
+                <span class="achievement-icon" id="achievement-icon">🏆</span>
+                <div class="achievement-text">
+                    <h4 id="achievement-title">Achievement Unlocked!</h4>
+                    <p id="achievement-desc">Description</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Celebration Overlay -->
+        <div id="celebration-overlay" class="hidden">
+            <div class="confetti-container" id="confetti-container"></div>
+        </div>
+    </div>
+
+    <!-- Backdrop for modals -->
+    <div id="backdrop" class="backdrop"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Core Configuration -->
+    <script src="js/config.js?v=26"></script>
+    
+    <!-- Textures & Visual Effects -->
+    <script src="js/textures.js?v=26"></script>
+    <script src="js/effects.js?v=26"></script>
+    
+    <!-- Physics & Animation Systems -->
+    <script src="js/physics.js?v=26"></script>
+    <script src="js/post-processing.js?v=26"></script>
+    <script src="js/npc-behavior.js?v=26"></script>
+    <script src="js/animation-system.js?v=26"></script>
+    <script src="js/dynamic-environment.js?v=26"></script>
+    
+    <!-- Audio & Data -->
+    <script src="js/narration.js?v=36"></script>
+    <script src="js/chapters.js?v=26"></script>
+    
+    <!-- 3D World Elements -->
+    <script src="js/people.js?v=31"></script>
+    <script src="js/buildings.js?v=26"></script>
+    <script src="js/characters.js?v=26"></script>
+    <script src="js/interiors.js?v=31"></script>
+    
+    <!-- Gameplay -->
+    <script src="js/activities.js?v=33"></script>
+    <script src="js/ui.js?v=26"></script>
+    <script src="js/story-mode.js?v=31"></script>
+    
+    <!-- Scene & Main Controller -->
+    <script src="js/scene.js?v=26"></script>
+    <script src="js/main.js?v=28"></script>
+</body>
+</html>
